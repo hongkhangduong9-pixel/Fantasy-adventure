@@ -1,0 +1,96 @@
+name: Build APK
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+    inputs:
+      publish_release:
+        description: "Đăng APK lên Releases"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write # chỉ cần khi đăng lên Releases
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Lấy mã nguồn
+        uses: actions/checkout@v4
+
+      - name: Cài Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Cài Flutter (ghim phiên bản, khớp với Flame 1.38.2)
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: "3.47.0"
+          cache: true
+
+      # Repo không chứa thư mục android/ (không tạo tay được gradle-wrapper.jar),
+      # nên nếu thiếu thì sinh phần Android gốc ngay trên máy build.
+      - name: Tạo thư mục android/ nếu thiếu
+        run: |
+          if [ ! -d android ]; then
+            flutter create --platforms=android --org com.fantasyadventure --project-name fantasy_adventure .
+          fi
+
+      - name: Đặt tên app, application ID và khóa màn hình ngang
+        run: |
+          MANIFEST=android/app/src/main/AndroidManifest.xml
+          sed -i 's/android:label="[^"]*"/android:label="Fantasy Adventure"/' "$MANIFEST"
+          if ! grep -q 'android:screenOrientation' "$MANIFEST"; then
+            sed -i 's/<activity/<activity android:screenOrientation="sensorLandscape"/' "$MANIFEST"
+          fi
+          for f in android/app/build.gradle.kts android/app/build.gradle; do
+            if [ -f "$f" ]; then
+              sed -i -E 's/applicationId[[:space:]]*=?[[:space:]]*"[^"]*"/applicationId = "com.fantasyadventure.game"/' "$f"
+            fi
+          done
+          echo "--- Kiểm tra lại ---"
+          grep -n "applicationId" android/app/build.gradle* || true
+          grep -n 'android:label\|screenOrientation' "$MANIFEST" || true
+
+      - name: Lấy thư viện
+        run: flutter pub get
+
+      - name: Build APK (debug)
+        run: flutter build apk --debug
+
+      - name: Đặt tên file APK
+        run: cp build/app/outputs/flutter-apk/app-debug.apk FantasyAdventure-debug.apk
+
+      - name: Tải APK lên Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: FantasyAdventure-debug
+          path: FantasyAdventure-debug.apk
+          if-no-files-found: error
+          retention-days: 30
+
+      # Tùy chọn: chạy tay, tick "Đăng APK lên Releases" thì APK được đăng kèm tag build-<số lần chạy>.
+      - name: Đăng APK lên Releases
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.publish_release }}
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          name: Fantasy Adventure build ${{ github.run_number }}
+          target_commitish: ${{ github.sha }}
+          files: FantasyAdventure-debug.apk
+
+      # Dự phòng cho bản release có ký (chưa bắt buộc):
+      # 1. Tạo 4 GitHub Secrets: KEYSTORE_BASE64, KEYSTORE_PASSWORD, KEY_ALIAS, KEY_PASSWORD.
+      # 2. Thêm bước giải mã KEYSTORE_BASE64 ra android/app/upload.jks và ghi android/key.properties.
+      # 3. Chỉnh signingConfigs trong android/app/build.gradle.kts rồi đổi bước build thành
+      #    `flutter build apk --release`.

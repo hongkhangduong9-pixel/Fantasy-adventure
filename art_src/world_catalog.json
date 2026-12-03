@@ -1,0 +1,804 @@
+{
+ "world": {
+  "building_house_blue_cottage": {
+   "orig": "r1_c01.png",
+   "kind": "building",
+   "note": "Nhà đá mái xanh, 1 tầng",
+   "foot": [
+    4,
+    2
+   ],
+   "solid": true
+  },
+  "building_house_blue_manor": {
+   "orig": "r1_c02.png",
+   "kind": "building",
+   "note": "Nhà gỗ mái xanh 2 tầng, có hàng rào nhỏ",
+   "foot": [
+    4,
+    2
+   ],
+   "solid": true
+  },
+  "building_house_red_tudor": {
+   "orig": "r1_c03.png",
+   "kind": "building",
+   "note": "Nhà mái đỏ có ban công",
+   "foot": [
+    5,
+    2
+   ],
+   "solid": true
+  },
+  "building_windmill": {
+   "orig": "r1_c04.png",
+   "kind": "building",
+   "note": "Cối xay gió",
+   "foot": [
+    2,
+    2
+   ],
+   "solid": true
+  },
+  "prop_anvil_stump": {
+   "orig": "r1_c05.png",
+   "kind": "prop",
+   "note": "Đe đặt trên gốc cây (đồ của thợ rèn)",
+   "foot": [
+    1,
+    1
+   ],
+   "solid": true
+  },
+  "building_market_stall": {
+   "orig": "r1_c06.png",
+   "kind": "building",
+   "note": "Sạp chợ mái sọc đỏ trắng",
+   "foot": [
+    3,
+    1
+   ],
+   "solid": true
+  },
+  "prop_barrel_small": {
+   "orig": "r1_c07.png",
+   "kind": "prop",
+   "note": "Thùng gỗ nhỏ",
+   "foot": [
+    1,
+    1
+   ],
+   "solid": true
+  },
+  "building_tower_blue_spire": {
+   "orig": "r1_c08.png",
+   "kind": "building",
+   "note": "Tháp đá nóc nhọn xanh, có cờ",
+   "foot": [
+    2,
+    1
+   ],
+   "solid": true
+  },
+  "ruin_arch": {
+   "orig": "r1_c09.png",
+   "kind": "ruin",
+   "note": "Cổng vòm đá đổ nát phủ rêu",
+   "foot": [
+    "#..#"
+   ],
+   "solid": true
+  },
+  "building_watchtower_wood": {
+   "orig": "r1_c10.png",
+   "kind": "building",
+   "note": "Tháp canh gỗ có cờ xanh",
+   "foot": [
+    2,
+    1
+   ],
+   "solid": true
+  },
+  "portal_arch": {
+   "orig": "r1_c11.png",
+   "kind": "portal",
+   "note": "Cổng đá có tinh thể xanh = điểm dịch chuyển (bản tắt được tạo tự động từ ảnh này)",
+   "foot": [
+    "#.#"
+   ],
+   "solid": true
+  },
+  "tree_oak_green": {
+   "orig": "r2_c01.png",
+   "kind": "tree",
+   "note": "Cây sồi xanh lớn",
+   "foot": [
+    1,
+    1
+   ],
+   "solid": true
+  },
+  "tree_cherry_pink": {
+   "orig": "r2_c02.png",
+   "kind": "tree",
+   "note": "Cây anh đào hồng",
+   "foot": [
+    1,
+    1
+   ],
+   "solid": true
+  },
+  "tree_autumn_orange": {
+   "orig": "r2_c03.png",
+   "kind": "tree",
+   "note": "Cây lá cam mùa thu (Rừng Khô)",
+   "foot": [
+    1,
+    1
+   ],
+   "solid": true
+  },
+  "tree_pine_large": {
+   "orig": "r2_c04.png",
+   "kind": "tree",
+   "note": "Thông lớn",
+   "foot": [
+    1,
+    1
+   ],
+   "solid": true
+  },
+  "tree_pine_small": {
+   "orig": "r2_c05.png",
+   "kind": "tree",
+   "note": "Thông nhỏ",
+   "foot": [
+    1,
+    1
+   ],
+   "solid": true
+  },
+  "tree_dead_bare": {
+   "orig": "r2_c06.png",
+   "kind": "tree",
+   "note": "Cây khô trụi lá",
+   "foot": [
+    1,
+    1
+   ],
+   "solid": true
+  },
+  "plant_bamboo_cluster": {
+   "orig": "r2_c07.png",
+   "kind": "plant",
+   "note": "Bụi tre",
+   "foot": [
+    2,
+    1
+   ],
+   "solid": true
+  },
+  "tree_bushy_round": {
+   "orig": "r2_c08.png",
+   "kind": "tree",
+   "note": "Cây tròn thấp tán dày",
+   "foot": [
+    1,
+    1
+   ],
+   "solid": true
+  },
+  "plant_flower_bush_white": {
+   "orig": "r2_c09.png",
+   "kind": "plant",
+   "note": "Bụi hoa trắng",
+   "foot": [
+    1,
+    1
+   ],
+   "solid": false
+  },
+  "plant_flower_pink": {
+   "orig": "r2_c10.png",
+   "kind": "plant",
+   "note": "Hoa hồng",
+   "foot": [
+    1,
+    1
+   ],
+   "solid": false
+  },
+  "plant_flower_white_small": {
+   "orig": "r2_c11.png",
+   "kind": "plant",
+   "note": "Hoa trắng nhỏ",
+   "foot": [
+    1,
+    1
+   ],
+   "solid": false
+  },
+  "prop_tree_stump": {
+   "orig": "r2_c12.png",
+   "kind": "prop",
+   "note": "Gốc cây đã chặt",
+   "foot": [
+    1,
+    1
+   ],
+   "solid": true
+  },
+  "plant_flower_blue_yellow": {
+   "orig": "r2_c13.png",
+   "kind": "plant",
+   "note": "Hoa xanh vàng nhỏ",
+   "foot": [
+    1,
+    1
+   ],
+   "solid": false
+  },
+  "plant_sapling": {
+   "orig": "r2_c14.png",
+   "kind": "plant",
+   "note": "Cây non",
+   "foot": [
+    1,
+    1
+   ],
+   "solid": false
+  },
+  "plant_flower_purple": {
+   "orig": "r2_c15.png",
+   "kind": "plant",
+   "note": "Hoa tím",
+   "foot": [
+    1,
+    1
+   ],
+   "solid": false
+  },
+  "plant_bush_small": {
+   "orig": "r2_c16.png",
+   "kind": "plant",
+   "note": "Bụi cây nhỏ",
+   "foot": [
+    1,
+    1
+   ],
+   "solid": false
+  },
+  "plant_vine_shrub": {
+   "orig": "r2_c17.png",
+   "kind": "plant",
+   "note": "Bụi dây leo",
+   "foot": [
+    1,
+    1
+   ],
+   "solid": false
+  },
+  "ruin_rune_obelisk": {
+   "orig": "r2_c18.png",
+   "kind": "ruin",
+   "note": "Bia đá khắc chữ rune phát sáng xanh",
+   "foot": [
+    2,
+    1
+   ],
+   "solid": true
+  },
+  "rock_grey_big": {
+   "orig": "r3_c01.png",
+   "kind": "rock",
+   "note": "Tảng đá xám lớn",
+   "foot": [
+    2,
+    1
+   ],
+   "solid": true
+  },
+  "rock_grey_medium": {
+   "orig": "r3_c02.png",
+   "kind": "rock",
+   "note": "Tảng đá xám vừa",
+   "foot": [
+    2,
+    1
+   ],
+   "solid": true
+  },
+  "rock_mossy_crystal_small": {
+   "orig": "r3_c03.png",
+   "kind": "rock",
+   "note": "Đá rêu có vài tinh thể xanh",
+   "foot": [
+    2,
+    1
+   ],
+   "solid": true
+  },
+  "rock_pebbles_tiny": {
+   "orig": "r3_c04.png",
+   "kind": "rock",
+   "note": "Vài viên sỏi",
+   "foot": [
+    1,
+    1
+   ],
+   "solid": false
+  },
+  "rock_mossy_big": {
+   "orig": "r3_c05.png",
+   "kind": "rock",
+   "note": "Đá lớn phủ rêu",
+   "foot": [
+    2,
+    1
+   ],
+   "solid": true
+  },
+  "ore_crystal_blue": {
+   "orig": "r3_c06.png",
+   "kind": "ore",
+   "note": "Mỏ tinh thể xanh (nguồn Ngọc điện / Tản dụ năng lực)",
+   "foot": [
+    2,
+    1
+   ],
+   "solid": true
+  },
+  "ore_copper_glow": {
+   "orig": "r3_c07.png",
+   "kind": "ore",
+   "note": "Mỏ quặng đồng phát sáng cam (nguồn Quặng đồng)",
+   "foot": [
+    2,
+    1
+   ],
+   "solid": true
+  },
+  "ore_crystal_purple": {
+   "orig": "r3_c08.png",
+   "kind": "ore",
+   "note": "Mỏ tinh thể tím",
+   "foot": [
+    2,
+    1
+   ],
+   "solid": true
+  },
+  "plant_tall_grass": {
+   "orig": "r3_c09.png",
+   "kind": "plant",
+   "note": "Cỏ cao",
+   "foot": [
+    1,
+    1
+   ],
+   "solid": false
+  },
+  "prop_fence_wood_h": {
+   "orig": "r3_c10.png",
+   "kind": "prop",
+   "note": "Hàng rào gỗ nằm ngang (thu về 2 ô rộng)",
+   "foot": [
+    2,
+    1
+   ],
+   "solid": true,
+   "scale": 0.846
+  },
+  "prop_fence_wood_v": {
+   "orig": "r3_c11.png",
+   "kind": "prop",
+   "note": "Đoạn hàng rào nhìn thẳng, dùng cho hàng dọc (thu về 1 ô rộng)",
+   "foot": [
+    1,
+    1
+   ],
+   "solid": true,
+   "scale": 0.6
+  },
+  "wall_stone_low": {
+   "orig": "r3_c12.png",
+   "kind": "wall",
+   "note": "Tường đá thấp (thu về 2 ô rộng)",
+   "foot": [
+    2,
+    1
+   ],
+   "solid": true,
+   "scale": 0.8
+  },
+  "prop_barrel": {
+   "orig": "r3_c13.png",
+   "kind": "prop",
+   "note": "Thùng phuy gỗ",
+   "foot": [
+    1,
+    1
+   ],
+   "solid": true
+  },
+  "prop_crate": {
+   "orig": "r3_c14.png",
+   "kind": "prop",
+   "note": "Thùng hàng gỗ",
+   "foot": [
+    1,
+    1
+   ],
+   "solid": true,
+   "scale": 0.75
+  },
+  "prop_sack": {
+   "orig": "r3_c15.png",
+   "kind": "prop",
+   "note": "Bao tải",
+   "foot": [
+    1,
+    1
+   ],
+   "solid": false,
+   "scale": 0.85
+  },
+  "prop_cart_side": {
+   "orig": "r3_c16.png",
+   "kind": "prop",
+   "note": "Xe đẩy nhìn ngang",
+   "foot": [
+    2,
+    1
+   ],
+   "solid": true
+  },
+  "prop_well_stone": {
+   "orig": "r4_c01.png",
+   "kind": "prop",
+   "note": "Giếng đá mái gỗ",
+   "foot": [
+    2,
+    1
+   ],
+   "solid": true
+  },
+  "prop_signpost": {
+   "orig": "r4_c02.png",
+   "kind": "prop",
+   "note": "Cột biển chỉ đường",
+   "foot": [
+    1,
+    1
+   ],
+   "solid": true
+  },
+  "prop_lamp_post": {
+   "orig": "r4_c03.png",
+   "kind": "prop",
+   "note": "Cột đèn lồng",
+   "foot": [
+    1,
+    1
+   ],
+   "solid": true
+  },
+  "prop_banner_pole": {
+   "orig": "r4_c04.png",
+   "kind": "prop",
+   "note": "Cột cờ xanh",
+   "foot": [
+    1,
+    1
+   ],
+   "solid": true
+  },
+  "prop_wood_barricade": {
+   "orig": "r4_c05.png",
+   "kind": "prop",
+   "note": "Hàng rào gỗ dày / cổng chặn (thu về 3 ô rộng)",
+   "foot": [
+    3,
+    1
+   ],
+   "solid": true,
+   "scale": 0.8
+  },
+  "ruin_stairs_mossy": {
+   "orig": "r4_c06.png",
+   "kind": "ruin",
+   "note": "Bậc đá đổ nát phủ rêu",
+   "foot": [
+    4,
+    2
+   ],
+   "solid": true
+  },
+  "prop_crystal_lantern": {
+   "orig": "r4_c07.png",
+   "kind": "prop",
+   "note": "Đèn đá tinh thể xanh",
+   "foot": [
+    1,
+    1
+   ],
+   "solid": true
+  },
+  "prop_crystal_fountain": {
+   "orig": "r4_c08.png",
+   "kind": "prop",
+   "note": "Đài phun nước tinh thể xanh",
+   "foot": [
+    2,
+    1
+   ],
+   "solid": true
+  },
+  "building_forge_furnace": {
+   "orig": "r4_c09.png",
+   "kind": "building",
+   "note": "Lò rèn đá",
+   "foot": [
+    3,
+    1
+   ],
+   "solid": true
+  },
+  "prop_campfire": {
+   "orig": "r4_c10.png",
+   "kind": "prop",
+   "note": "Lửa trại trong vòng đá (thu 70%)",
+   "foot": [
+    1,
+    1
+   ],
+   "solid": true,
+   "scale": 0.7
+  },
+  "prop_barrel_tall": {
+   "orig": "r4_c11.png",
+   "kind": "prop",
+   "note": "Thùng gỗ cao",
+   "foot": [
+    1,
+    1
+   ],
+   "solid": true
+  },
+  "prop_cart_front": {
+   "orig": "r4_c12.png",
+   "kind": "prop",
+   "note": "Xe đẩy nhìn chéo",
+   "foot": [
+    2,
+    1
+   ],
+   "solid": true
+  },
+  "ground_grass": {
+   "orig": "r5_c01.png",
+   "kind": "ground",
+   "note": "Nền cỏ"
+  },
+  "ground_dirt_light": {
+   "orig": "r5_c02.png",
+   "kind": "ground",
+   "note": "Nền đất sáng (đường mòn)"
+  },
+  "ground_cobble_light": {
+   "orig": "r5_c03.png",
+   "kind": "ground",
+   "note": "Nền đá lát sáng (sân làng)"
+  },
+  "ground_cobble_dark": {
+   "orig": "r5_c04.png",
+   "kind": "ground",
+   "note": "Nền đá lát tối"
+  },
+  "ground_sand_light": {
+   "orig": "r5_c05.png",
+   "kind": "ground",
+   "note": "Nền cát sáng"
+  },
+  "ground_grass_flowers": {
+   "orig": "r5_c06.png",
+   "kind": "ground",
+   "note": "Nền cỏ có hoa"
+  },
+  "ground_dirt_brown": {
+   "orig": "r5_c07.png",
+   "kind": "ground",
+   "note": "Nền đất nâu có cỏ dại"
+  },
+  "ground_stone_grey": {
+   "orig": "r5_c08.png",
+   "kind": "ground",
+   "note": "Nền đá xám"
+  },
+  "ground_stone_mossy": {
+   "orig": "r5_c09.png",
+   "kind": "ground",
+   "note": "Nền đá phủ rêu"
+  },
+  "ground_water_shallow": {
+   "orig": "r5_c10.png",
+   "kind": "ground",
+   "note": "Nước nông (xanh lơ sáng)"
+  },
+  "ground_water_deep": {
+   "orig": "r5_c11.png",
+   "kind": "ground",
+   "note": "Nước sâu (xanh đậm)"
+  },
+  "ground_water_lily": {
+   "orig": "r5_c12.png",
+   "kind": "ground",
+   "note": "Nước có sen và lá súng"
+  },
+  "ground_shore_water_sand": {
+   "orig": "r5_c13.png",
+   "kind": "ground",
+   "note": "Bờ biển: nước trên, cát dưới (tham khảo, chưa dùng)"
+  },
+  "ground_sand_wavy": {
+   "orig": "r5_c14.png",
+   "kind": "ground",
+   "note": "Cát gợn sóng"
+  },
+  "ground_wood_planks": {
+   "orig": "r5_c15.png",
+   "kind": "ground",
+   "note": "Ván gỗ (cầu, bến tàu)"
+  },
+  "wall_stone_block": {
+   "orig": "r6_c01.png",
+   "kind": "wall",
+   "note": "Khối tường đá",
+   "foot": [
+    3,
+    2
+   ],
+   "solid": true
+  },
+  "wall_stone_mossy": {
+   "orig": "r6_c02.png",
+   "kind": "wall",
+   "note": "Khối tường đá phủ rêu",
+   "foot": [
+    3,
+    2
+   ],
+   "solid": true
+  },
+  "wall_stone_pillar": {
+   "orig": "r6_c03.png",
+   "kind": "wall",
+   "note": "Trụ đá",
+   "foot": [
+    2,
+    1
+   ],
+   "solid": true
+  },
+  "cliff_grass_stone": {
+   "orig": "r6_c04.png",
+   "kind": "cliff",
+   "note": "Khối vách đá phủ cỏ phía trên",
+   "foot": [
+    3,
+    2
+   ],
+   "solid": true
+  },
+  "cliff_grass_stone_narrow": {
+   "orig": "r6_c05.png",
+   "kind": "cliff",
+   "note": "Vách đá phủ cỏ, bản hẹp",
+   "foot": [
+    2,
+    2
+   ],
+   "solid": true
+  },
+  "cliff_grass_dirt": {
+   "orig": "r6_c06.png",
+   "kind": "cliff",
+   "note": "Vách đất phủ cỏ",
+   "foot": [
+    3,
+    2
+   ],
+   "solid": true
+  },
+  "rock_pebble_a": {
+   "orig": "r6_c07.png",
+   "kind": "rock",
+   "note": "Sỏi nhỏ A",
+   "foot": [
+    1,
+    1
+   ],
+   "solid": false
+  },
+  "rock_pebble_b": {
+   "orig": "r6_c08.png",
+   "kind": "rock",
+   "note": "Sỏi nhỏ B",
+   "foot": [
+    1,
+    1
+   ],
+   "solid": false
+  },
+  "rock_pebble_c": {
+   "orig": "r6_c09.png",
+   "kind": "rock",
+   "note": "Sỏi nhỏ C",
+   "foot": [
+    1,
+    1
+   ],
+   "solid": false
+  },
+  "plant_grass_clump": {
+   "orig": "r6_c10.png",
+   "kind": "plant",
+   "note": "Cụm cỏ",
+   "foot": [
+    1,
+    1
+   ],
+   "solid": false
+  },
+  "rock_flat": {
+   "orig": "r6_c11.png",
+   "kind": "rock",
+   "note": "Đá bẹt",
+   "foot": [
+    1,
+    1
+   ],
+   "solid": false
+  },
+  "rock_crystal_boulder": {
+   "orig": "r6_c12.png",
+   "kind": "rock",
+   "note": "Tảng đá lớn có tinh thể xanh, cỏ quanh chân",
+   "foot": [
+    3,
+    2
+   ],
+   "solid": true
+  },
+  "mine_entrance_wood": {
+   "orig": "r6_c13.png",
+   "kind": "mine",
+   "note": "Cửa hầm mỏ khung gỗ, có đèn",
+   "foot": [
+    "####",
+    "#..#"
+   ],
+   "solid": true
+  },
+  "mine_tunnel_rails": {
+   "orig": "r6_c14.png",
+   "kind": "mine",
+   "note": "Cửa hang đá có đường ray",
+   "foot": [
+    "###",
+    "#.#"
+   ],
+   "solid": true
+  },
+  "mine_gate_rails": {
+   "orig": "r6_c15.png",
+   "kind": "mine",
+   "note": "Cổng đá có đường ray và bậc thang",
+   "foot": [
+    "###",
+    "#.#"
+   ],
+   "solid": true
+  }
+ }
+}

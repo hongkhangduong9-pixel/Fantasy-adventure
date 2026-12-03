@@ -1,0 +1,32 @@
+name: fantasy_adventure
+description: Fantasy Adventure - game 2D pixel thế giới mở, giải đố (Flutter + Flame).
+publish_to: "none"
+version: 0.5.0+5
+
+environment:
+  sdk: ">=3.8.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # Ghim cứng phiên bản (không dùng ^) để mỗi lần build ra đúng như nhau.
+  flame: 1.38.2
+
+flutter:
+  uses-material-design: true
+  # Flutter không đọc thư mục con, nên mỗi thư mục ảnh phải khai báo riêng.
+  assets:
+    - assets/ui/
+    - assets/atlas/
+    - assets/maps/
+    - assets/data/
+    - assets/sprites/toan/
+    - assets/sprites/von/
+    - assets/sprites/om/
+    - assets/sprites/ampe/
+    - assets/sprites/tu/
+    - assets/sprites/fara/
+    - assets/sprites/mob_thu_rung/
+    - assets/sprites/mob_quai_da/
+    - assets/sprites/mob_xac_chim/
+    - assets/sprites/boss_loingu/

@@ -1,0 +1,25 @@
+# Flutter / Dart
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+build/
+
+# Công cụ soạn code
+.idea/
+.vscode/
+*.iml
+
+# Khóa ký app: tuyệt đối không đẩy lên GitHub
+key.properties
+*.jks
+*.keystore
+
+# APK tự sinh khi build
+*.apk
+
+# Python (công cụ trong tools/)
+__pycache__/
+*.pyc

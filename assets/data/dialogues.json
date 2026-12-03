@@ -1,0 +1,207 @@
+{
+  "_ghi_chu": "Dữ liệu hội thoại. Sửa chữ ở đây không cần đụng code. Mỗi câu nên dưới khoảng 110 ký tự để vừa hộp thoại.",
+  "speakers": {
+    "narrator": {"name": "", "folder": null, "beep": 3},
+    "toan": {"name": "Toàn", "folder": "toan", "beep": 3},
+    "von": {"name": "Lão Vôn", "folder": "von", "beep": 4},
+    "om": {"name": "Bà Ôm", "folder": "om", "beep": 3},
+    "ampe": {"name": "Ampe", "folder": "ampe", "beep": 5},
+    "tu": {"name": "Bé Tụ", "folder": "tu", "beep": 2},
+    "fara": {"name": "Chú Fara", "folder": "fara", "beep": 4},
+    "note": {"name": "Ghi chép của dân cũ", "folder": null, "beep": 2}
+  },
+  "npcs": {
+    "von": [
+      {"when": {"quest": {"main_ch1": "ready"}}, "node": "von_trail_done"},
+      {"when": {"quest": {"main_ch1": "done"}}, "node": "von_after"},
+      {"when": {"quest": {"main_ch1": "active"}}, "node": "von_trail_active"},
+      {"when": {"quest": {"main_meet": "ready"}}, "node": "von_offer"},
+      {"when": {"quest": {"main_meet": "done"}}, "node": "von_offer_again"},
+      {"when": {"quest": {"main_meet": "active"}}, "node": "von_waiting"},
+      {"when": {}, "node": "von_first"}
+    ],
+    "om": [
+      {"when": {"quest": {"side_om": "ready"}}, "node": "om_turnin"},
+      {"when": {"quest": {"side_om": "done"}}, "node": "om_after"},
+      {"when": {"quest": {"side_om": "active"}}, "node": "om_waiting"},
+      {"when": {"flags": ["met_om"]}, "node": "om_offer"},
+      {"when": {}, "node": "om_first"}
+    ],
+    "ampe": [
+      {"when": {"quest": {"side_ampe": "ready"}}, "node": "ampe_turnin"},
+      {"when": {"quest": {"side_ampe": "done"}}, "node": "ampe_after"},
+      {"when": {"quest": {"side_ampe": "active"}}, "node": "ampe_waiting"},
+      {"when": {"flags": ["met_ampe"]}, "node": "ampe_offer"},
+      {"when": {}, "node": "ampe_first"}
+    ],
+    "tu": [
+      {"when": {"quest": {"side_tu": "ready"}}, "node": "tu_turnin"},
+      {"when": {"quest": {"side_tu": "done"}}, "node": "tu_after"},
+      {"when": {"quest": {"side_tu": "active"}}, "node": "tu_waiting"},
+      {"when": {"flags": ["met_tu"]}, "node": "tu_offer"},
+      {"when": {}, "node": "tu_first"}
+    ],
+    "fara": [
+      {"when": {"quest": {"side_fara": "ready"}}, "node": "fara_turnin"},
+      {"when": {"quest": {"side_fara": "done"}}, "node": "fara_after"},
+      {"when": {"quest": {"side_fara": "active"}}, "node": "fara_waiting"},
+      {"when": {"flags": ["met_fara"]}, "node": "fara_offer"},
+      {"when": {}, "node": "fara_first"}
+    ]
+  },
+  "nodes": {
+    "intro_exam": [
+      {"who": "narrator", "text": "Phòng thi, Học viện Kỹ thuật. Chiều mưa như trút, chỉ còn tiếng bút sột soạt trên giấy."},
+      {"who": "toan", "face": "normal", "text": "Câu cuối rồi. Mạch RLC nối tiếp, tìm điện áp trên tụ. Viết nốt công thức này là xong."},
+      {"who": "toan", "face": "normal", "text": "Mà ngoài kia sấm gì lạ thế, cửa sổ rung cả lên..."}
+    ],
+    "intro_bolt": [
+      {"who": "narrator", "text": "RẦM!!! Một luồng sáng trắng xóa nuốt chửng cả căn phòng."},
+      {"who": "toan", "face": "sad", "text": "Cái gì thế này... người mình tê hết..."},
+      {"who": "narrator", "text": "Mọi âm thanh nhỏ dần. Rồi tất cả chìm vào bóng tối."}
+    ],
+    "intro_wake": [
+      {"who": "toan", "face": "sad", "text": "Ưm... đầu đau quá. Mình... còn sống sao?"},
+      {"who": "toan", "face": "normal", "text": "Mùi cỏ ẩm, tiếng củi nổ lách tách. Đây đâu phải phòng thi."},
+      {"who": "toan", "face": "normal", "text": "Không tường, không bàn, không giám thị. Chỉ có cây, rất nhiều cây."},
+      {"who": "toan", "face": "normal", "text": "Cứ đi xem xung quanh đã. Cái gậy kia chắc cũng có ích, mình nhặt luôn."}
+    ],
+    "village_enter": [
+      {"who": "narrator", "text": "Làng Tĩnh Điện. Những cột đèn đứng im lìm, ánh sáng đã tắt từ lâu."},
+      {"who": "von", "face": "sad", "text": "Một người lạ... mang theo mùi mưa và sấm. Lại đây, chàng trai, đừng sợ."},
+      {"who": "toan", "face": "normal", "text": "Dạ, cháu chỉ bị lạc thôi ạ. Cho cháu hỏi đây là đâu vậy?"},
+      {"who": "von", "face": "normal", "text": "Làng Tĩnh Điện, vùng Điện Áp. Cái tên đẹp thật, tiếc là giờ chẳng còn tia điện nào."},
+      {"who": "von", "face": "normal", "text": "Cháu cứ đi quanh làng, hỏi chuyện mọi người. Ai cũng có điều muốn nhờ cả."}
+    ],
+    "von_first": [
+      {"who": "von", "face": "normal", "text": "Ta là Vôn, trưởng làng Tĩnh Điện. Cháu chịu khó ghé thăm, ta mừng lắm.", "actions": [{"do": "flag", "id": "met_von"}, {"do": "quest", "op": "start", "id": "main_meet"}]},
+      {"who": "von", "face": "sad", "text": "Làng này từng có Ngọc Điện giữ sức mạnh cho cả vùng. Rồi Lôi Ngư, con cá khổng lồ nhiễm điện, nuốt nó mất."},
+      {"who": "von", "face": "sad", "text": "Từ đó đèn tắt, giếng ngừng chạy, lò rèn nguội ngắt. Lương thực cũng cạn dần."},
+      {"who": "toan", "face": "sad", "text": "Mất điện cả một vùng... chẳng trách nhìn đâu cũng tối tăm."},
+      {"who": "von", "face": "normal", "text": "Cháu gặp đủ mọi người trong làng đi: bà Ôm, thợ rèn Ampe, bé Tụ và chú Fara. Rồi quay lại tìm ta."}
+    ],
+    "von_waiting": [
+      {"who": "von", "face": "normal", "text": "Cháu gặp bà Ôm, Ampe, bé Tụ và chú Fara chưa? Mở bảng nhiệm vụ để xem còn thiếu ai nhé."}
+    ],
+    "von_offer": [
+      {"who": "von", "face": "happy", "text": "Cháu gặp đủ cả rồi à? Tốt lắm. Giờ cháu đã thấy làng khổ ra sao.", "actions": [{"do": "quest", "op": "finish", "id": "main_meet"}]},
+      {"who": "von", "face": "normal", "text": "Quanh làng còn sót dấu vết của Lôi Ngư: Rừng Khô, Mỏ Đá và Đầm Lầy Sấm. Ở mỗi nơi có một cổng đá cổ."},
+      {"who": "von", "face": "normal", "text": "Kích hoạt ba cổng đá ấy, ta mới biết con cá đang trốn ở đâu. Cháu giúp ta được không?", "choices": [{"text": "Cháu nhận lời.", "next": "von_accept", "actions": [{"do": "quest", "op": "start", "id": "main_ch1"}]}, {"text": "Để cháu chuẩn bị thêm.", "next": null}]}
+    ],
+    "von_offer_again": [
+      {"who": "von", "face": "normal", "text": "Cháu nghĩ kỹ chưa? Ta cần người kích hoạt cổng đá cổ ở Rừng Khô, Mỏ Đá và Đầm Lầy Sấm.", "choices": [{"text": "Cháu nhận lời.", "next": "von_accept", "actions": [{"do": "quest", "op": "start", "id": "main_ch1"}]}, {"text": "Cháu chưa sẵn sàng.", "next": null}]}
+    ],
+    "von_accept": [
+      {"who": "von", "face": "happy", "text": "Cảm ơn cháu. Đường xa, cứ đi chậm mà chắc. Đứng gần cổng đá rồi bấm Tương tác là kích hoạt được."},
+      {"who": "toan", "face": "normal", "text": "Cháu đi ngay đây ạ."}
+    ],
+    "von_trail_active": [
+      {"who": "von", "face": "normal", "text": "Cổng đá ở Rừng Khô, Mỏ Đá và Đầm Lầy Sấm, cháu kích hoạt xong chưa? Xem bảng nhiệm vụ nhé."}
+    ],
+    "von_trail_done": [
+      {"who": "von", "face": "happy", "text": "Ba cổng đá đã sáng! Dấu vết Lôi Ngư đều chỉ về phía hang ở phía đông.", "actions": [{"do": "quest", "op": "finish", "id": "main_ch1"}, {"do": "flag", "id": "ch1_trail_found"}]},
+      {"who": "von", "face": "sad", "text": "Nhưng con cá ấy mạnh lắm. Tay không thì chưa làm gì được nó."},
+      {"who": "von", "face": "normal", "text": "Thú rừng bị điện điều khiển mang trong mình tàn dư năng lực. Hãy chuẩn bị cho chặng đường dài, cháu ạ."}
+    ],
+    "von_after": [
+      {"who": "von", "face": "normal", "text": "Cháu nghỉ ngơi cho lại sức. Chuyện Lôi Ngư, ta sẽ nói tiếp khi cháu sẵn sàng."}
+    ],
+    "om_first": [
+      {"who": "om", "face": "normal", "text": "Ôi chao, người lạ à? Bà là Ôm, nấu ăn kiêm chữa bệnh trong làng này.", "actions": [{"do": "flag", "id": "met_om"}]},
+      {"who": "om", "face": "sad", "text": "Bếp nguội ngắt từ ngày Ngọc Điện mất. Bà chỉ còn biết nhóm lửa củi, mà củi ẩm hết cả."},
+      {"who": "toan", "face": "sad", "text": "Cháu có thể giúp gì không ạ?"},
+      {"who": "om", "face": "happy", "text": "Nếu tìm được vài Quả điện ngoài rừng thì tốt quá. Quả nhỏ xíu mà chứa nhiều sức, nấu súp là hết sảy.", "choices": [{"text": "Cháu sẽ tìm ba quả cho bà.", "next": "om_accept", "actions": [{"do": "quest", "op": "start", "id": "side_om"}]}, {"text": "Để lúc khác ạ.", "next": null}]}
+    ],
+    "om_offer": [
+      {"who": "om", "face": "normal", "text": "Con đổi ý chưa? Bà cần ba Quả điện để nấu súp cho cả làng.", "choices": [{"text": "Cháu sẽ tìm ba quả cho bà.", "next": "om_accept", "actions": [{"do": "quest", "op": "start", "id": "side_om"}]}, {"text": "Để lúc khác ạ.", "next": null}]}
+    ],
+    "om_accept": [
+      {"who": "om", "face": "happy", "text": "Ôi, cảm ơn con! Nhặt đủ ba quả thì mang về cho bà nhé."},
+      {"who": "om", "face": "normal", "text": "Đây, bát súp bà nấu sẵn, con cầm lấy cho khỏe. Mệt thì ăn, mất sức thì ăn.", "actions": [{"do": "give", "item": "fruit_soup", "n": 1, "once": "om_gift"}]}
+    ],
+    "om_waiting": [
+      {"who": "om", "face": "normal", "text": "Chưa đủ ba Quả điện đâu con. Chúng mọc rải rác ngoài rừng và đầm lầy, con nhìn kỹ nhé."}
+    ],
+    "om_turnin": [
+      {"who": "om", "face": "happy", "text": "Ôi, đủ ba quả rồi! Con giỏi quá!", "actions": [{"do": "quest", "op": "finish", "id": "side_om"}, {"do": "take", "item": "fruit", "n": 3}, {"do": "learn", "group": "om"}]},
+      {"who": "om", "face": "normal", "text": "Để bà chỉ con. Ra bếp lửa, bỏ ba Quả điện vào nấu thành súp, hồi 30 máu."},
+      {"who": "om", "face": "normal", "text": "Cỏ thuốc thì làm thuốc cỏ ở bàn thủ công, hồi 20 máu, ăn liền không phải chờ. Nhớ mang theo khi đi xa."}
+    ],
+    "om_after": [
+      {"who": "om", "face": "happy", "text": "Bếp nhà bà lúc nào cũng có lửa. Con cứ ghé nấu súp, bị thương thì ngồi nghỉ cho hồi sức."}
+    ],
+    "ampe_first": [
+      {"who": "ampe", "face": "normal", "text": "Hừm, người lạ à. Ta là Ampe, thợ rèn. Hay đúng hơn là từng là thợ rèn.", "actions": [{"do": "flag", "id": "met_ampe"}]},
+      {"who": "ampe", "face": "sad", "text": "Lò rèn nguội rồi. Không có điện thì ống thổi đứng im, đe với búa chỉ để làm cảnh."},
+      {"who": "ampe", "face": "normal", "text": "Muốn rèn lại đồ thì phải có gỗ, đá dựng khung lò, thêm vài dụng cụ nữa. Giờ ta chưa có đủ thứ nào."},
+      {"who": "toan", "face": "normal", "text": "Cháu có giúp được gì không ạ?"},
+      {"who": "ampe", "face": "happy", "text": "Đem cho ta 3 Gỗ và 3 Đá. Cành gỗ, đá nằm rải rác dọc đường thôi.", "choices": [{"text": "Cháu sẽ mang đủ cho ông.", "next": "ampe_accept", "actions": [{"do": "quest", "op": "start", "id": "side_ampe"}]}, {"text": "Để lúc khác ạ.", "next": null}]}
+    ],
+    "tu_first": [
+      {"who": "tu", "face": "happy", "text": "Ơ! Anh là người lạ phải không? Em là Tụ! Em hỏi nhiều lắm nha!", "actions": [{"do": "flag", "id": "met_tu"}]},
+      {"who": "tu", "face": "normal", "text": "Anh từ đâu tới vậy? Sao quần áo anh lạ thế? Anh có biết điện là gì không?"},
+      {"who": "toan", "face": "normal", "text": "Biết chứ. Anh học ngành này mà."},
+      {"who": "tu", "face": "happy", "text": "Thiệt hả?! Vậy anh bật lại đèn giữa làng giúp em đi! Em nhớ ánh sáng của nó lắm."},
+      {"who": "tu", "face": "sad", "text": "Nhưng muốn nối mạch phải có dây đồng. Quặng đồng thì ở tận Mỏ Đá, rồi còn phải rèn nữa...", "choices": [{"text": "Anh sẽ lo dây dẫn cho em.", "next": "tu_accept", "actions": [{"do": "quest", "op": "start", "id": "side_tu"}]}, {"text": "Để anh nghĩ đã.", "next": null}]}
+    ],
+    "fara_first": [
+      {"who": "fara", "face": "normal", "text": "Đứng yên. ...Hừ, không phải xác thú. Ta là Fara, thợ săn.", "actions": [{"do": "flag", "id": "met_fara"}]},
+      {"who": "fara", "face": "normal", "text": "Mấy hôm nay thú rừng lạ lắm. Con nào mắt cũng đỏ rực, đi loạng choạng như bị ai giật dây."},
+      {"who": "toan", "face": "normal", "text": "Bị giật dây ư?"},
+      {"who": "fara", "face": "normal", "text": "Ta thấy rõ: có tia điện nhỏ chạy dọc người chúng. Lôi Ngư gây ra hết."},
+      {"who": "fara", "face": "normal", "text": "Nếu cậu có gan thì hạ giúp ta 3 con xác thú ngoài rừng. Xong ta chỉ cậu cách lấy Da thú và Thịt.", "choices": [{"text": "Cháu sẽ săn giúp chú.", "next": "fara_accept", "actions": [{"do": "quest", "op": "start", "id": "side_fara"}]}, {"text": "Để cháu chuẩn bị đã.", "next": null}]}
+    ],
+    "ampe_offer": [
+      {"who": "ampe", "face": "normal", "text": "Cậu đổi ý chưa? Ta cần 3 Gỗ và 3 Đá để dựng lại khung lò.", "choices": [{"text": "Cháu sẽ mang đủ cho ông.", "next": "ampe_accept", "actions": [{"do": "quest", "op": "start", "id": "side_ampe"}]}, {"text": "Để lúc khác ạ.", "next": null}]}
+    ],
+    "ampe_accept": [
+      {"who": "ampe", "face": "happy", "text": "Tốt. Nhặt đủ rồi quay lại, ta sẽ dạy cậu chế Rìu, Cuốc và dùng lò rèn."}
+    ],
+    "ampe_waiting": [
+      {"who": "ampe", "face": "normal", "text": "Chưa đủ 3 Gỗ và 3 Đá đâu. Nhìn kỹ dọc đường, cành gỗ và đá nhỏ nằm khắp nơi."}
+    ],
+    "ampe_turnin": [
+      {"who": "ampe", "face": "happy", "text": "Đủ cả rồi! Khung lò dựng lại được rồi đấy.", "actions": [{"do": "quest", "op": "finish", "id": "side_ampe"}, {"do": "take", "item": "wood", "n": 3}, {"do": "take", "item": "stone", "n": 3}, {"do": "learn", "group": "ampe"}]},
+      {"who": "ampe", "face": "normal", "text": "Giờ nghe cho kỹ. Ra bàn thủ công chế Rìu và Cuốc. Có Rìu trong túi là chặt được cây, có Cuốc là đào được đá."},
+      {"who": "ampe", "face": "normal", "text": "Quặng đồng đào ở Mỏ Đá, đem ra lò rèn của ta là thành dây dẫn và kiếm đồng. Quặng đồng dẫn điện, nhớ giữ lại nhé."}
+    ],
+    "ampe_after": [
+      {"who": "ampe", "face": "normal", "text": "Lò rèn lại đỏ lửa rồi. Có quặng, có gỗ thì cứ đến, ta không tính công."}
+    ],
+    "tu_offer": [
+      {"who": "tu", "face": "happy", "text": "Anh ơi, em cần 2 dây dẫn đồng để thắp lại đèn giữa làng! Anh giúp em nha?", "choices": [{"text": "Anh sẽ lo dây dẫn cho em.", "next": "tu_accept", "actions": [{"do": "quest", "op": "start", "id": "side_tu"}]}, {"text": "Để anh nghĩ đã.", "next": null}]}
+    ],
+    "tu_accept": [
+      {"who": "tu", "face": "happy", "text": "Hoan hô! Đào Quặng đồng ở Mỏ Đá, ra lò rèn bác Ampe rèn thành 2 Dây dẫn đồng nha!"}
+    ],
+    "tu_waiting": [
+      {"who": "tu", "face": "normal", "text": "Anh cần 2 Dây dẫn đồng. Quặng đồng ở Mỏ Đá, rèn ở lò bác Ampe. Anh nhớ cuốc nữa nha!"}
+    ],
+    "tu_turnin": [
+      {"who": "tu", "face": "happy", "text": "Dây đồng kìa! Để em nối vào cột đèn, anh đứng xem nha!", "actions": [{"do": "quest", "op": "finish", "id": "side_tu"}, {"do": "take", "item": "copper_wire", "n": 2}, {"do": "flag", "id": "lamp_lit"}]},
+      {"who": "narrator", "face": "normal", "text": "Cột đèn giữa làng chớp lên một cái rồi sáng bừng, ánh vàng ấm áp loang khắp quảng trường."},
+      {"who": "tu", "face": "happy", "text": "Sáng rồi! Sáng thật rồi! Cảm ơn anh nhiều lắm!"},
+      {"who": "tu", "face": "normal", "text": "Ở Mỏ Đá có cái bảng mạch của thợ mỏ cũ, anh ghé thử xem. Biết đâu anh nối được!"}
+    ],
+    "tu_after": [
+      {"who": "tu", "face": "happy", "text": "Đèn sáng đẹp ghê! Tối nào em cũng ra ngồi ngắm. Anh nhớ ghé Mỏ Đá xem bảng mạch nha!"}
+    ],
+    "fara_offer": [
+      {"who": "fara", "face": "normal", "text": "Sao, đã sẵn sàng chưa? Hạ 3 xác thú, rồi ta dạy cậu lấy Da thú và Thịt.", "choices": [{"text": "Cháu sẽ săn giúp chú.", "next": "fara_accept", "actions": [{"do": "quest", "op": "start", "id": "side_fara"}]}, {"text": "Cháu chưa sẵn sàng.", "next": null}]}
+    ],
+    "fara_accept": [
+      {"who": "fara", "face": "normal", "text": "Cẩn thận. Bọn đó không biết đau. Mang theo đồ ăn, bị thương thì ăn ngay, đừng cố."}
+    ],
+    "fara_waiting": [
+      {"who": "fara", "face": "normal", "text": "Chưa đủ 3 con đâu. Xem bảng nhiệm vụ cho biết còn thiếu mấy. Giữ cảnh giác, thấy mắt đỏ rực thì tránh xa."}
+    ],
+    "fara_turnin": [
+      {"who": "fara", "face": "happy", "text": "Ba con rồi. Cậu cầm gươm cũng ra dáng đấy.", "actions": [{"do": "quest", "op": "finish", "id": "side_fara"}, {"do": "learn", "group": "fara"}]},
+      {"who": "fara", "face": "normal", "text": "Hạ xong thì lột Da thú và lấy Thịt. Hai miếng Thịt cộng một nắm Cỏ thuốc, nấu ở bếp lửa là ra bánh thịt, hồi 50 máu và 30 thể lực."},
+      {"who": "fara", "face": "normal", "text": "Da thú dùng làm găng cao su, nhưng cần cả Nhựa cây lấy từ cây cối nữa. Đi săn nhớ mang theo đồ ăn."}
+    ],
+    "fara_after": [
+      {"who": "fara", "face": "normal", "text": "Giữ cảnh giác ngoài rừng. Thấy mắt đỏ rực thì tránh xa, đừng lại gần."}
+    ]
+  }
+}

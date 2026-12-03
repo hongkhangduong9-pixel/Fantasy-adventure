@@ -1,0 +1,75 @@
+{
+  "_ghi_chu": "Nhiệm vụ. kind: flag (cờ cốt truyện), item (số vật phẩm trong túi), teleporter (đã kích hoạt cổng), counter (bộ đếm, tính từ lúc nhận nhiệm vụ; hunted = số quái đã hạ). need mặc định 1. exp = EXP thưởng khi trả nhiệm vụ.",
+  "quests": [
+    {
+      "id": "main_meet",
+      "type": "main",
+      "title": "Làm quen với làng",
+      "desc": "Lão Vôn muốn Toàn tự mắt thấy làng đang khổ ra sao. Hãy nói chuyện với từng người rồi quay về báo lại.",
+      "turnIn": "Lão Vôn",
+      "objectives": [
+        {"id": "om", "text": "Nói chuyện với Bà Ôm", "kind": "flag", "target": "met_om"},
+        {"id": "ampe", "text": "Nói chuyện với Ampe", "kind": "flag", "target": "met_ampe"},
+        {"id": "tu", "text": "Nói chuyện với Bé Tụ", "kind": "flag", "target": "met_tu"},
+        {"id": "fara", "text": "Nói chuyện với Chú Fara", "kind": "flag", "target": "met_fara"}
+      ]
+    },
+    {
+      "id": "main_ch1",
+      "type": "main",
+      "title": "Lần theo dấu vết",
+      "desc": "Dấu vết của Lôi Ngư còn sót lại quanh làng. Kích hoạt cổng đá cổ ở ba vùng để lần ra nơi con cá đang trốn.",
+      "turnIn": "Lão Vôn",
+      "objectives": [
+        {"id": "dry", "text": "Kích hoạt cổng đá ở Rừng Khô", "kind": "teleporter", "target": "dry"},
+        {"id": "quarry", "text": "Kích hoạt cổng đá ở Mỏ Đá", "kind": "teleporter", "target": "quarry"},
+        {"id": "swamp", "text": "Kích hoạt cổng đá ở Đầm Lầy Sấm", "kind": "teleporter", "target": "swamp"}
+      ]
+    },
+    {
+      "id": "side_om",
+      "type": "side",
+      "title": "Quả điện cho bà Ôm",
+      "desc": "Bà Ôm muốn nấu súp cho cả làng khi bếp có lửa trở lại, nhưng đang thiếu Quả điện.",
+      "turnIn": "Bà Ôm",
+      "exp": 60,
+      "objectives": [
+        {"id": "fruit", "text": "Nhặt Quả điện", "kind": "item", "target": "fruit", "need": 3}
+      ]
+    },
+    {
+      "id": "side_ampe",
+      "type": "side",
+      "title": "Gỗ và đá cho Ampe",
+      "desc": "Ampe muốn dựng lại khung lò rèn nhưng thiếu Gỗ và Đá. Nhặt dọc đường rồi mang về cho ông.",
+      "turnIn": "Ampe",
+      "exp": 60,
+      "objectives": [
+        {"id": "wood", "text": "Nhặt Gỗ", "kind": "item", "target": "wood", "need": 3},
+        {"id": "stone", "text": "Nhặt Đá", "kind": "item", "target": "stone", "need": 3}
+      ]
+    },
+    {
+      "id": "side_fara",
+      "type": "side",
+      "title": "Săn xác thú",
+      "desc": "Thú rừng bị điện điều khiển đang lang thang quanh làng. Chú Fara nhờ Toàn hạ 3 con.",
+      "turnIn": "Chú Fara",
+      "exp": 60,
+      "objectives": [
+        {"id": "hunt", "text": "Hạ xác thú", "kind": "counter", "target": "hunted", "need": 3}
+      ]
+    },
+    {
+      "id": "side_tu",
+      "type": "side",
+      "title": "Dây dẫn cho Bé Tụ",
+      "desc": "Bé Tụ muốn thắp lại đèn giữa làng. Đào Quặng đồng ở Mỏ Đá, rèn thành Dây dẫn đồng ở lò của Ampe.",
+      "turnIn": "Bé Tụ",
+      "exp": 60,
+      "objectives": [
+        {"id": "wire", "text": "Rèn Dây dẫn đồng", "kind": "item", "target": "copper_wire", "need": 2}
+      ]
+    }
+  ]
+}

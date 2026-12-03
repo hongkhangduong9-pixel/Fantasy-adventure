@@ -1,0 +1,4 @@
+# Cấu hình phân tích tối giản, không phụ thuộc gói lint ngoài.
+analyzer:
+  exclude:
+    - build/**
