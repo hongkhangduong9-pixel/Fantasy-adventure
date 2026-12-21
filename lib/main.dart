@@ -82,14 +82,14 @@ class GamePanel extends StatelessWidget {
     ])))));
   });
   Widget _map() => Row(children: [Expanded(flex: 3, child: CustomPaint(painter: RoutePainter(game.area, game.questIndex, game.won), child: const SizedBox.expand())), const SizedBox(width: 14), Expanded(flex: 2, child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [Text('VỊ TRÍ HIỆN TẠI', style: const TextStyle(color: mint, fontSize: 10)), const SizedBox(height: 5), Text(game.areaName, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold)), const SizedBox(height: 12), Text('Các vùng được nối bởi đường Mạch Cổ. Dấu sáng cho biết nơi cần đến tiếp theo.', style: const TextStyle(fontSize: 10, height: 1.4)), const SizedBox(height: 10), Text('CỔNG ĐÃ KÍCH HOẠT  ${game.solved}/6', style: const TextStyle(color: brass, fontSize: 9))]))]);
-  Widget _bag() => GridView.count(crossAxisCount: 4, childAspectRatio: 1.75, children: [
+  Widget _bag() => Column(children: [Expanded(child: GridView.count(crossAxisCount: 4, childAspectRatio: 1.75, children: [
     _item('GỖ TẦN BÌ', 'Nguyên liệu', game.wood, Icons.forest, const Color(0xffad8050)),
     _item('ĐÁ MẠCH', 'Khoáng vật', game.stone, Icons.diamond, const Color(0xff8bb1b2)),
     _item('THẢO DƯỢC', 'Dùng để hồi phục', game.herbs, Icons.local_florist, mint),
     _item('BÌNH MẠCH', 'Hồi 45 HP', game.potions, Icons.science, const Color(0xffd57ca4)),
     _item('KIẾM ĐỒNG', 'Vũ khí · +32 sát thương', 1, Icons.hardware, brass),
     _item('LÕI CỔ', 'Mảnh ghép nhiệm vụ', game.solved, Icons.settings, const Color(0xff83cbd1)),
-  ]);
+  ])), Padding(padding: const EdgeInsets.only(top: 5), child: Row(children: [const Expanded(child: Text('CÔNG THỨC: 2 THẢO DƯỢC + 1 ĐÁ → 1 BÌNH MẠCH', style: TextStyle(fontSize: 9, color: mint))), _goldButton('CHẾ TẠO', game.craftPotion)]))]);
   Widget _item(String title, String sub, int count, IconData icon, Color color) => Padding(padding: const EdgeInsets.all(4), child: Container(padding: const EdgeInsets.all(8), decoration: BoxDecoration(color: const Color(0xff203034), border: Border.all(color: const Color(0xff53635b))), child: Row(children: [Icon(icon, color: color, size: 24), const SizedBox(width: 7), Expanded(child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [Text(title, style: const TextStyle(color: cream, fontWeight: FontWeight.bold, fontSize: 9)), Text(sub, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(color: Color(0xffa5b1a4), fontSize: 8))])), Text('×$count', style: const TextStyle(color: brass, fontWeight: FontWeight.bold, fontSize: 10))])));
   Widget _journal() => Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
     const Text('CHƯƠNG I  ·  TIẾNG VỌNG TRONG MẠCH', style: TextStyle(color: cream, fontWeight: FontWeight.bold, fontSize: 12)),
