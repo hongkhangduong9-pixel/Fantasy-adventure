@@ -12,12 +12,11 @@ class ElyndraGame extends FlameGame with ChangeNotifier {
   double hp = 100, stamina = 100, _attackTimer = 0, _hurtTimer=0;
   int level=1, xp=0, wood=0, stone=0, herbs=0, _questIndex=0, _dialogIndex=0;
   double bossHp=180;
-  @override
   bool bossActive=false, mapOpen=false, paused=false, dialogueOpen=false, _loaded=false, _won=false;
   double joyX=0,joyY=0;
   String toast='', speaker='', dialogue='';
   double _toastTimer=0, _autosave=0;
-  final List<Enemy> enemies=[];
+  final List<Enemy> enemies= <Enemy>[];
   final Set<int> _solved={};
   String get areaName => const ['Rừng Khởi Nguyên','Làng Aster','Rừng Lá Đỏ','Mỏ Thạch Anh','Hồ Sương Lam','Tàn Tích Thiên Thạch'][_area];
   String get bossName => _area==4?'Hộ Vệ Sương Lam':'Kẻ Hút Mạch';
@@ -60,7 +59,7 @@ class ElyndraGame extends FlameGame with ChangeNotifier {
   void advanceDialogue(){_dialogIndex++;if(_dialogIndex>=2){dialogueOpen=false;overlays.remove('dialogue');}else{dialogue='Đường phía trước nối đến $areaName. Hãy quan sát dấu mốc và dùng kỹ năng khi cần.';} _changed();}
   void _say(String who,String text){speaker=who;dialogue=text;dialogueOpen=true;overlays.add('dialogue');}
   void toggleMap(){mapOpen=!mapOpen;if(mapOpen){paused=true;overlays.add('menu');}else{paused=false;overlays.remove('menu');}_changed();}
-  void togglePause(){if(mapOpen){mapOpen=false;paused=false;overlays.remove('menu');}else{paused=!paused;if(paused)overlays.add('menu');else overlays.remove('menu');}_changed();}
+  void togglePause(){if(mapOpen){mapOpen=false;paused=false;overlays.remove('menu');}else{paused=!paused;if(paused){overlays.add('menu');}else{overlays.remove('menu');}}_changed();}
   void joyStart(DragStartDetails d)=>_setJoy(d.localPosition); void joyMove(DragUpdateDetails d)=>_setJoy(d.localPosition);void _setJoy(ui.Offset p){final center=const ui.Offset(65,65),v=p-center;joyX=(v.dx/42).clamp(-1,1).toDouble();joyY=(v.dy/42).clamp(-1,1).toDouble();notifyListeners();}void joyEnd(){joyX=joyY=0;notifyListeners();}
   void _seedEnemies(){if(enemies.isNotEmpty)return;for(int i=0;i<21;i++){final area=(i%5);enemies.add(Enemy(ui.Offset((area*620+410+(i%3)*48).toDouble(),(300+(i%4)*58).toDouble()),area==4?55:35));}enemies.add(Enemy(const ui.Offset(3450,400),180,boss:true));}
   void _drop(int n){wood+=n~/2;stone+=n~/2;herbs+=1;while(xp>=level*60){xp-=level*60;level++;hp=100;toast='Cấp lên!';}}

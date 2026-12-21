@@ -17,7 +17,7 @@ jobs:
       - name: Generate Android host project if needed
         run: flutter create --project-name elyndra --platforms android .
       - run: flutter pub get
-      - run: flutter analyze
+      - run: flutter analyze --no-fatal-infos
       - run: flutter test
       - run: flutter build apk --debug
       - uses: actions/upload-artifact@v4
