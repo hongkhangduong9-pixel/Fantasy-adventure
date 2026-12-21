@@ -12,11 +12,12 @@ class ElyndraGame extends FlameGame with ChangeNotifier {
   double hp = 100, stamina = 100, _attackTimer = 0, _hurtTimer=0;
   int level=1, xp=0, wood=0, stone=0, herbs=0, _questIndex=0, _dialogIndex=0;
   double bossHp=180;
+  @override
   bool bossActive=false, mapOpen=false, paused=false, dialogueOpen=false, _loaded=false, _won=false;
   double joyX=0,joyY=0;
   String toast='', speaker='', dialogue='';
   double _toastTimer=0, _autosave=0;
-  final List<_Enemy> enemies=[];
+  final List<Enemy> enemies=[];
   final Set<int> _solved={};
   String get areaName => const ['Rừng Khởi Nguyên','Làng Aster','Rừng Lá Đỏ','Mỏ Thạch Anh','Hồ Sương Lam','Tàn Tích Thiên Thạch'][_area];
   String get bossName => _area==4?'Hộ Vệ Sương Lam':'Kẻ Hút Mạch';
@@ -33,18 +34,18 @@ class ElyndraGame extends FlameGame with ChangeNotifier {
     for(final e in enemies){if(!e.alive)continue; final d=player-e.pos; if(d.distance<230&&d.distance>27){final n=d/d.distance;e.pos+=n*(e.boss?23:42)*dt;} if(d.distance<34&&e.cooldown<=0){e.cooldown=1.15;hp=math.max(0,hp-(e.boss?12:7)).toDouble();_hurtTimer=.2;if(hp<=0){hp=100;player=ui.Offset((_area*620+260).toDouble(),260);_say('Nym','Em đưa bạn về điểm an toàn. Hãy chuẩn bị kỹ hơn rồi thử lại nhé.');}} e.cooldown=math.max(0,e.cooldown-dt).toDouble();}
     if(_autosave>8){_autosave=0;_save();} notifyListeners();
   }
-  @override void render(ui.Canvas c) {
-    super.render(c); final viewport=ui.Size(size.x,size.y); if(viewport.isEmpty)return;
-    c.save(); c.clipRect(ui.Rect.fromLTWH(0,0,viewport.width,viewport.height)); c.translate(viewport.width/2-player.dx,viewport.height/2-player.dy);
-    c.drawRect(ui.Rect.fromLTWH(0,0,3720,820),ui.Paint()..color=_ground(_area));
-    for(int x=0;x<3720;x+=48){for(int y=0;y<820;y+=48){final a=(x*31+y*17)%97; final color=a<4?const ui.Color(0x443c4e3e):a<8?const ui.Color(0x443393b0):const ui.Color(0x22222222); c.drawRect(ui.Rect.fromLTWH((x+((y%3)*7)).toDouble(),(y+((x%4)*4)).toDouble(),3,3),ui.Paint()..color=color);}}
+  @override void render(ui.Canvas canvas) {
+    super.render(canvas); final viewport=ui.Size(size.x,size.y); if(viewport.isEmpty)return;
+    canvas.save(); canvas.clipRect(ui.Rect.fromLTWH(0,0,viewport.width,viewport.height)); canvas.translate(viewport.width/2-player.dx,viewport.height/2-player.dy);
+    canvas.drawRect(ui.Rect.fromLTWH(0,0,3720,820),ui.Paint()..color=_ground(_area));
+    for(int x=0;x<3720;x+=48){for(int y=0;y<820;y+=48){final a=(x*31+y*17)%97; final color=a<4?const ui.Color(0x443c4e3e):a<8?const ui.Color(0x443393b0):const ui.Color(0x22222222); canvas.drawRect(ui.Rect.fromLTWH((x+((y%3)*7)).toDouble(),(y+((x%4)*4)).toDouble(),3,3),ui.Paint()..color=color);}}
     // path and six distinct, connected landmarks
-    c.drawRRect(ui.RRect.fromRectAndRadius(ui.Rect.fromLTWH(30,360,3660,82),const ui.Radius.circular(35)),ui.Paint()..color=const ui.Color(0xffbca879));
-    for(int i=0;i<6;i++){final cx=i*620+310; _drawLandmark(c,cx); c.drawCircle(ui.Offset(cx.toDouble(),395),32,ui.Paint()..color=const ui.Color(0xffd8bd68)); c.drawCircle(ui.Offset(cx.toDouble(),395),23,ui.Paint()..color=const ui.Color(0xff4b8f7a));}
-    for(int i=0;i<55;i++){final x=(i*173+53)%3700,y=(i*97+71)%800; if((y-400).abs()<78)continue; final trunk=ui.Rect.fromLTWH(x.toDouble(),y.toDouble(),9,16); c.drawRect(trunk,ui.Paint()..color=const ui.Color(0xff654e37)); c.drawCircle(ui.Offset(x.toDouble()+5,y.toDouble()),18+(i%3)*3,ui.Paint()..color=_foliage(i));}
-    for(int i=0;i<18;i++){final x=(i*211+480).toDouble(), y=270.0+(i%5)*80; c.drawRRect(ui.RRect.fromRectAndRadius(ui.Rect.fromLTWH(x,y,24,18),const ui.Radius.circular(4)),ui.Paint()..color=const ui.Color(0xffb47b4c));}
-    for(final e in enemies){if(e.alive){c.drawCircle(e.pos, e.boss?27:13,ui.Paint()..color=e.boss?const ui.Color(0xff8b55aa):const ui.Color(0xffd36b55)); c.drawCircle(e.pos+const ui.Offset(-4,-2),2,ui.Paint()..color=const ui.Color(0xffffffff)); if(e.boss){c.drawRect(ui.Rect.fromLTWH(e.pos.dx-30,e.pos.dy-40,60*(e.hp/180),5),ui.Paint()..color=const ui.Color(0xffe34d67));}}}
-    _drawPlayer(c); c.restore();
+    canvas.drawRRect(ui.RRect.fromRectAndRadius(ui.Rect.fromLTWH(30,360,3660,82),const ui.Radius.circular(35)),ui.Paint()..color=const ui.Color(0xffbca879));
+    for(int i=0;i<6;i++){final cx=i*620+310; _drawLandmark(canvas,cx); canvas.drawCircle(ui.Offset(cx.toDouble(),395),32,ui.Paint()..color=const ui.Color(0xffd8bd68)); canvas.drawCircle(ui.Offset(cx.toDouble(),395),23,ui.Paint()..color=const ui.Color(0xff4b8f7a));}
+    for(int i=0;i<55;i++){final x=(i*173+53)%3700,y=(i*97+71)%800; if((y-400).abs()<78)continue; final trunk=ui.Rect.fromLTWH(x.toDouble(),y.toDouble(),9,16); canvas.drawRect(trunk,ui.Paint()..color=const ui.Color(0xff654e37)); canvas.drawCircle(ui.Offset(x.toDouble()+5,y.toDouble()),18+(i%3)*3,ui.Paint()..color=_foliage(i));}
+    for(int i=0;i<18;i++){final x=(i*211+480).toDouble(), y=270.0+(i%5)*80; canvas.drawRRect(ui.RRect.fromRectAndRadius(ui.Rect.fromLTWH(x,y,24,18),const ui.Radius.circular(4)),ui.Paint()..color=const ui.Color(0xffb47b4c));}
+    for(final e in enemies){if(e.alive){canvas.drawCircle(e.pos, e.boss?27:13,ui.Paint()..color=e.boss?const ui.Color(0xff8b55aa):const ui.Color(0xffd36b55)); canvas.drawCircle(e.pos+const ui.Offset(-4,-2),2,ui.Paint()..color=const ui.Color(0xffffffff)); if(e.boss){canvas.drawRect(ui.Rect.fromLTWH(e.pos.dx-30,e.pos.dy-40,60*(e.hp/180),5),ui.Paint()..color=const ui.Color(0xffe34d67));}}}
+    _drawPlayer(canvas); canvas.restore();
   }
   ui.Color _ground(int a)=>const [ui.Color(0xff477d55),ui.Color(0xff72935b),ui.Color(0xff547849),ui.Color(0xff787064),ui.Color(0xff527b83),ui.Color(0xff766b78)][a];
   ui.Color _foliage(int i)=>_area==2?const ui.Color(0xffa94e49):_area==4?const ui.Color(0xff527d8b):_area==5?const ui.Color(0xff777080):[const ui.Color(0xff4a9858),const ui.Color(0xff43834d),const ui.Color(0xff58a05c)][i%3];
@@ -61,10 +62,10 @@ class ElyndraGame extends FlameGame with ChangeNotifier {
   void toggleMap(){mapOpen=!mapOpen;if(mapOpen){paused=true;overlays.add('menu');}else{paused=false;overlays.remove('menu');}_changed();}
   void togglePause(){if(mapOpen){mapOpen=false;paused=false;overlays.remove('menu');}else{paused=!paused;if(paused)overlays.add('menu');else overlays.remove('menu');}_changed();}
   void joyStart(DragStartDetails d)=>_setJoy(d.localPosition); void joyMove(DragUpdateDetails d)=>_setJoy(d.localPosition);void _setJoy(ui.Offset p){final center=const ui.Offset(65,65),v=p-center;joyX=(v.dx/42).clamp(-1,1).toDouble();joyY=(v.dy/42).clamp(-1,1).toDouble();notifyListeners();}void joyEnd(){joyX=joyY=0;notifyListeners();}
-  void _seedEnemies(){if(enemies.isNotEmpty)return;for(int i=0;i<21;i++){final area=(i%5);enemies.add(_Enemy(ui.Offset((area*620+410+(i%3)*48).toDouble(),(300+(i%4)*58).toDouble()),area==4?55:35));}enemies.add(_Enemy(const ui.Offset(3450,400),180,boss:true));}
+  void _seedEnemies(){if(enemies.isNotEmpty)return;for(int i=0;i<21;i++){final area=(i%5);enemies.add(Enemy(ui.Offset((area*620+410+(i%3)*48).toDouble(),(300+(i%4)*58).toDouble()),area==4?55:35));}enemies.add(Enemy(const ui.Offset(3450,400),180,boss:true));}
   void _drop(int n){wood+=n~/2;stone+=n~/2;herbs+=1;while(xp>=level*60){xp-=level*60;level++;hp=100;toast='Cấp lên!';}}
   void _changed(){_toastTimer=1.7;notifyListeners();_save();}
   void _save()async{final p=await SharedPreferences.getInstance();await p.setDouble('p_x',player.dx);await p.setDouble('p_y',player.dy);await p.setDouble('hp',hp);await p.setDouble('stamina',stamina);await p.setInt('level',level);await p.setInt('xp',xp);await p.setInt('quest',_questIndex);await p.setInt('wood',wood);await p.setInt('stone',stone);await p.setInt('herbs',herbs);await p.setBool('won',_won);await p.setStringList('solved',_solved.map((e)=>'$e').toList());}
   Future<void> _load()async{final p=await SharedPreferences.getInstance();player=ui.Offset(p.getDouble('p_x')??player.dx,p.getDouble('p_y')??player.dy);hp=p.getDouble('hp')??hp;stamina=p.getDouble('stamina')??stamina;level=p.getInt('level')??level;xp=p.getInt('xp')??xp;_questIndex=p.getInt('quest')??0;wood=p.getInt('wood')??0;stone=p.getInt('stone')??0;herbs=p.getInt('herbs')??0;_won=p.getBool('won')??false;_solved.addAll((p.getStringList('solved')??[]).map(int.parse));_loaded=true;notifyListeners();}
 }
-class _Enemy { _Enemy(this.pos,this.hp,{this.boss=false});ui.Offset pos;double hp,cooldown=0;bool alive=true,boss; }
+class Enemy { Enemy(this.pos,this.hp,{this.boss=false});ui.Offset pos;double hp,cooldown=0;bool alive=true,boss; }
