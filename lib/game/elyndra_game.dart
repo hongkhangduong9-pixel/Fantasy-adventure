@@ -20,7 +20,8 @@ class ElyndraGame extends FlameGame with ChangeNotifier {
   int get questIndex => _questIndex;
   bool get won => _won;
   int get solved => _solved.length;
-  bool bossActive=false, mapOpen=false, paused=false, dialogueOpen=false, _loaded=false, _won=false;
+  bool bossActive=false, mapOpen=false, dialogueOpen=false, _loaded=false, _won=false;
+  @override bool paused=false;
   final List<Loot> loot=[];
   double joyX=0,joyY=0;
   String toast='', speaker='', dialogue='';
@@ -100,4 +101,4 @@ class Loot {
 }
 
 class WorldNode { WorldNode(this.id,this.pos,this.kind,this.hits); final String id,kind; final ui.Offset pos; int hits; bool done=false; }
-class WorldFx { WorldFx(this.kind,this.pos); final String kind; final ui.Offset pos; double age=0; double get duration=>kind=='slash'?.24:kind=='lightning'?.32:.38; }
+class WorldFx { WorldFx(this.kind,this.pos); final String kind; final ui.Offset pos; double age=0; double get duration { if (kind == 'slash') return 0.24; if (kind == 'lightning') return 0.32; return 0.38; } }
